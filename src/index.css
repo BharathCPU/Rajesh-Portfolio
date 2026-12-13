@@ -346,6 +346,13 @@
 }
 
 /* Smooth 60fps variable-font interpolation without CSS transition fighting RAF */
+.ft-word {
+  line-height: 0.96;
+}
+.ft-word .fwc {
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
 .ft-word span {
   transition: color 0.35s var(--ease);
 }

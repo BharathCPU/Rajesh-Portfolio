@@ -61,7 +61,7 @@ export function AboutPage() {
           </h2>
           <div className="ab-story-tx">
             <p className="lead rv">
-              Currently interning as a Data Science with Agentic AI intern at Cyberixa, building
+              Currently interning as a Data Science with Agentic AI intern at Cybrixa, building
               data-driven workflows and autonomous AI pipelines.
             </p>
             <p className="rv">

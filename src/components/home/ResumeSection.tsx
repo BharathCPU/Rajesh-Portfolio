@@ -46,7 +46,7 @@ export function ResumeSection() {
           <div className="rv">
             <dt className="mono">Now</dt>
             <dd>
-              <b>Data Science with Agentic AI Intern, Cyberixa</b>
+              <b>Data Science with Agentic AI Intern, Cybrixa</b>
               <span className="mono">Nov 24 – present · 2 months</span>
               <p>
                 Working on Data Science and Agentic AI workflows, building intelligent data-driven

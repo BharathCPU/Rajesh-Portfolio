@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: 'What hands-on industry experience do I have?',
-    a: 'I am currently a Data Science with Agentic AI intern at Cyberixa, and previously completed a 6-week Optical Fiber Communication internship at BSNL working on fiber splicing, signal routing, and real-time troubleshooting.',
+    a: 'I am currently a Data Science with Agentic AI intern at Cybrixa, and previously completed a 6-week Optical Fiber Communication internship at BSNL working on fiber splicing, signal routing, and real-time troubleshooting.',
   },
   {
     q: 'How can we get in touch for interviews or collaborations?',
