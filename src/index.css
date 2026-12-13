@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@import "./styles/base-home.css";
+@import "./styles/subpages.css";
+
+/* Ensure intro statement is always crisp dark ink on paper background */
+.intro .stmt {
+  color: var(--ink);
+  mix-blend-mode: normal;
+}
+
+.intro .stmt .dim2 {
+  color: var(--mute);
+}
+
+/* Scroll-animated Tech Stack Scale */
+.ts-scale {
+  margin-top: clamp(44px, 4.5vw, 72px);
+  padding: clamp(22px, 2.5vw, 34px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+}
+
+.ts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font: 500 12px/1 var(--fm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.ts-count {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ts-track {
+  position: relative;
+  height: 4px;
+  background: var(--paper-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.ts-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ink) 0%, var(--acc) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  border-radius: 999px;
+}
+
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ts-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px 16px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  opacity: 0.22;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.ts-item::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  width: 1px;
+  height: 11px;
+  background: var(--line-2);
+  transition: background-color 0.3s var(--ease), height 0.3s var(--ease);
+}
+
+.ts-item.on {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  background: var(--white);
+  border-color: var(--line-2);
+}
+
+.ts-item.on::before {
+  background: var(--acc);
+}
+
+.ts-item.active-node {
+  border-color: var(--acc);
+  box-shadow: 0 10px 28px -14px rgba(255, 77, 31, 0.35);
+}
+
+.ts-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 11px/1 var(--fm);
+  color: var(--mute);
+}
+
+.ts-item.active-node .ts-top {
+  color: var(--acc);
+}
+
+.ts-name {
+  font: 600 15px/1.2 var(--f);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts-item::before {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Trail images: landscape 16:10 for project slides */
+.trail img {
+  aspect-ratio: 16 / 10;
+  width: clamp(200px, 18vw, 290px);
+  object-fit: cover;
+  border-radius: var(--r-2);
+}
+.ft-big {
+  font-size: clamp(1.3rem, 0.75rem + 2.8vw, 4.3rem);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* Keep 16:9 project slides uncropped inside Selected Work cards & prevent stacking overflow */
+.wkc-in {
+  height: clamp(560px, 76svh, 720px);
+  min-height: 560px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wkc-tx {
+  gap: 14px;
+  overflow: hidden;
+}
+
+.wkc h3 {
+  font-size: clamp(2rem, 0.9rem + 2.8vw, 4.2rem);
+  line-height: 0.95;
+}
+
+.wkc-desc {
+  margin-top: 14px;
+  font-size: clamp(14.5px, 0.35vw + 11.5px, 17px);
+}
+
+.wkc-tags {
+  margin-top: 14px;
+}
+
+.wkc-img {
+  background: #ee6c15;
+}
+.wkc-img img {
+  object-fit: contain;
+}
+
+@media (max-width: 1000px) {
+  .wkc-in {
+    height: auto;
+    min-height: 0;
+  }
+  .wkc-img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Detailed Works Page Cards (for interviewer review) */
+.wx-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(28px, 3vw, 48px);
+}
+
+.wx-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 2.5vw, 36px);
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+}
+
+.wx-detail-img {
+  display: block;
+  position: relative;
+  border-radius: calc(var(--r-1) - 8px);
+  overflow: hidden;
+  background: #ee6c15;
+  aspect-ratio: 16 / 9;
+  align-self: center;
+}
+
+.wx-detail-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.8s var(--ease);
+}
+
+.wx-detail-img:hover img {
+  transform: scale(1.03);
+}
+
+.wx-detail-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wx-detail-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.wx-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.wx-detail-head h2 {
+  font: 620 clamp(1.75rem, 1rem + 1.6vw, 2.6rem)/1.02 var(--f);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.wx-detail-sub {
+  margin: 6px 0 0;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+
+.wx-detail-metric {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.wx-detail-metric b {
+  display: block;
+  font: 640 clamp(1.6rem, 1rem + 1.4vw, 2.4rem)/0.95 var(--f);
+  letter-spacing: -0.05em;
+  color: var(--acc);
+}
+
+.wx-detail-metric .mono {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.wx-detail-sum {
+  font: 450 15.5px/1.5 var(--f);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.wx-detail-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+
+.wx-detail-specs dt {
+  font-size: 11px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+.wx-detail-specs dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.wx-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.cs-bullets {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  font: 450 clamp(16px, 0.4vw + 12px, 19px)/1.55 var(--f);
+  color: var(--ink-2);
+}
+
+/* Stepped geometric chevron pattern on Closing section */
+.closing {
+  position: relative;
+  overflow: hidden;
+}
+
+.closing > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth 60fps variable-font interpolation without CSS transition fighting RAF */
+.ft-word span {
+  transition: color 0.35s var(--ease);
+}
+
+@media (max-width: 960px) {
+  .wx-detail-card {
+    grid-template-columns: 1fr;
+  }
+  .wx-detail-specs {
+    grid-template-columns: 1fr;
+  }
+}
